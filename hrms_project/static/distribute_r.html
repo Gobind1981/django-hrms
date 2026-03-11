@@ -1,0 +1,334 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block meta %}{{ block.super }}
+
+{% endblock %}
+
+{% block title %}
+<title>TrackEditor - Distribute</title>
+{% endblock %}
+
+{% block script %}{{ block.super }}
+
+{% endblock %}
+
+
+{% block css %}{{ block.super }}
+
+{% endblock %}
+
+{% block content %}
+<script>
+    function download_csv() {
+        var data = [];
+        var rows = document.querySelectorAll("table tr");
+
+        for (var i = 0; i < rows.length; i++) {
+            var row = [], cols = rows[i].querySelectorAll("td, th");
+
+            for (var j = 0; j < cols.length; j++) {
+                row.push(cols[j].innerText);
+            }
+
+            data.push(row.join(","));
+        }
+
+        downloadCSVFile(data.join("\n"), "distrbute");
+    }
+
+    function downloadCSVFile(csv, filename) {
+        var csv_file, download_link;
+
+        csv_file = new Blob([csv], { type: "text/csv" });
+
+        download_link = document.createElement("a");
+
+        download_link.download = filename;
+
+        download_link.href = window.URL.createObjectURL(csv_file);
+
+        download_link.style.display = "none";
+
+        document.body.appendChild(download_link);
+
+        download_link.click();
+    }
+
+</script>
+
+
+<div id="content">
+    <section>
+        <ol class="breadcrumb">
+            <li><a href="/home">home</a></li>
+            <li class="active">Distribute Works</li>
+        </ol>
+
+        <div class="section-header">
+            <h3 class="text-standard"><i class="fa fa-fw fa-arrow-circle-right text-gray-light"></i> Find a Editor
+                <small> with a folder location</small>
+            </h3>
+        </div>
+        <div class="section-body">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="box">
+                        <form action="/distributer" accept-charset="utf-8" method="post" class="clearfix"
+                            enctype="multipart/form-data">
+                            <div class="box-body">
+                                <div class="well">
+                                    <span class="label label-success"><i class="fa fa-comment"></i></span>
+                                    <span class="label label-success">{{error}}</span>  
+                                </div>
+
+                                <div class="form-horizontal">
+
+                                    <div class="row">
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-2 col-md-4 col-sm-6">
+                                                    <label for="repeatpassword1" class="control-label">Folder
+                                                        Name</label>
+                                                </div>
+                                                <div class="col-lg-10 col-md-8 col-sm-6">
+                                                    <input type="text" name="foldername" id="foldername"
+                                                        class="form-control" placeholder="Folder Name" required>
+                                                    <p class="help-block">Give a Folder Name.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-2 col-md-4 col-sm-6">
+                                                    <label for="repeatpassword1" class="control-label">Select
+                                                        Client</label>
+                                                </div>
+                                                <div class="col-lg-10 col-md-8 col-sm-6">
+                                                    <select name="ddl_client" id="ddl_client" class="form-control"
+                                                        required>
+                                                        {% for d in dt_cleint %}
+                                                        <option value={{ d.client_id }}>{{ d.client_name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <div class="col-lg-1 col-md-2 col-sm-3">
+                                            <label for="textarea1" class="control-label">
+                                                Addition Information
+                                                <small>Info about this work</small>
+                                            </label>
+                                        </div>
+                                        <div class="col-lg-11 col-md-10 col-sm-9">
+                                            <textarea name="textarea1" id="textarea1" class="form-control" rows="3"
+                                                placeholder="Textarea"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <table class="table table-striped" id="tbl_temp" name="tbl_temp"
+                                                style="border: 0px !important; background-color: #f5f5f5;">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:10% !important; border-top: 0px;">
+                                                            ID
+                                                        </th>
+                                                        <th style="width:40% !important; border-top: 0px;">
+                                                            Retoucher
+                                                        </th>
+                                                        <th style="width:30% !important;  border-top: 0px;">
+                                                            Tracking#
+                                                        </th>
+                                                        <th style="width:20% !important;  border-top: 0px;">
+                                                            Images
+                                                        </th>
+                                                        <th></th>
+                                                    </tr>
+                                                <tbody id="tbody"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Retoucher</label>
+                                            <div class="input-with-icon  right">
+                                                <select name="ddl_editor" id="ddl_editor" class="form-control">
+                                                    {% for d in editor_data %}
+                                                    <option value={{ d.uid }}>{{d.editor_name}}{{ d.login_id }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Assign Images</label>
+                                            <div class="input-with-icon  right">
+                                                <i class=""></i>
+                                                <input type="text" name="txt_images" id="txt_images"
+                                                    class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label">&nbsp;</label>
+                                            <div class="input-with-icon  right">
+                                                <button type="button" name="btn_add_more" id="btn_add_more"
+                                                    class="btn btn-warning btn-xs btn-mini">Add Record
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-footer col-lg-offset-1 col-md-offset-2 col-sm-offset-3">
+                                        <button type="submit" class="btn btn-primary" id="btn_submit">Submit</button>
+                                        <button type="submit" class="btn btn-default" id="btn_reset">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="btn_data" name="btn_data">
+                        </form>
+                    </div><!--end .box -->
+                </div><!--end .col-lg-12 -->
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="box">
+
+                        <div class="box-body table-responsive">
+                            <table class="table" id="table_dt">
+
+                            </table>
+                        </div><!--end .box-body -->
+                    </div><!--end .box -->
+                </div><!--end .col-lg-12 -->
+            </div>
+
+        </div>
+
+    </section>
+</div>
+
+<script src="{% static 'js/modules/boostbox/libs/jquery/jquery-1.11.0.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/jquery/jquery-migrate-1.2.1.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/jquery-ui/jquery-ui-1.10.3.custom.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/BootstrapFixed.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/bootstrap/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/spin.js/spin.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/select2/select2.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/bootstrap-tagsinput/bootstrap-tagsinput.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/multi-select/jquery.multi-select.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/inputmask/jquery.inputmask.bundle.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/moment/moment.min.js' %}"></script>
+
+
+<script src="{% static 'js/modules/boostbox/core/demo/DemoFormComponents.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/App.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/demo/Demo.js' %}"></script>
+
+
+<script>
+
+    var itemcount = 0;
+
+    function delete_row(obj) {
+        var row_id = obj.replace("btn_delete_", "row_");
+        $('#' + row_id).remove();
+        itemcount = itemcount - 1;
+        $("#tbl_select").html("Total Items Found : <strong>" + itemcount.toString() + "</strong>");
+
+    } var dtfol = "";
+    $(document).ready(function () {
+
+        var dt = new Date();
+        dtfol = dt.getFullYear() + "" + dt.getMonth() + "" + dt.getDay() + "" + dt.getHours() + "" + dt.getMinutes() + "-" + Math.floor((Math.random() * 10000) + 4);
+        $("#folder_no").val(dtfol);
+        $("#fileToUpload").change(function () {
+            check_files();
+        });
+
+
+
+        $("#folder_no").focus(function () {
+            $(this).blur();
+        });
+
+        $("#btn_reset").click(function () {
+            reset_details();
+        });
+
+    });
+
+
+    function reset_details() {
+        location.reload();
+    }
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        var row_nume = 1;
+        $("#btn_add_more").click(function () {
+            var dt = new Date();
+            var uid = $("#ddl_editor").val();
+            var retoucher = $("#ddl_editor option:selected").text();
+            var images = $("#txt_images").val();
+            var random = dtfol = dt.getFullYear() + "" + dt.getMonth() + "" + dt.getDay() + "" + dt.getHours() + "" + dt.getMinutes() + "-" + Math.floor((Math.random() * 10000) + 4);
+
+            debugger;
+
+            if (uid == "" || images == "") {
+                alert("Kindly select the Button Name of Button Value is missing");
+            } else {
+                var dt = "<tr id=table_row_" + row_nume + "><td>" + uid + "</td><td>" + retoucher + "</td><td>" + random + "</td><td>" + images + "</td><td><span id=label_row_" + row_nume + " class='label label-danger' Onclick=deleteme(this.id);>Delete </span></td></tr>";
+            }
+            row_nume = row_nume + 1;
+            $("#tbody").append(dt);
+            bind_data();
+        });
+
+
+    });
+
+    function deleteme(obj) {
+        obj = obj.replace('label_row_', 'table_row_')
+        $('#' + obj).remove();
+        bind_data();
+    }
+
+
+</script>
+
+<script>
+    function bind_data() {
+        debugger;
+        var table = $("#tbody");
+        var dt = "";
+
+        table.find('tr').each(function (i, el) {
+            var $tds = $(this).find('td');
+            var uid = $tds.eq(0).text();            
+            var retoucher = $tds.eq(1).text();
+            var tracking = $tds.eq(2).text();
+            var images = $tds.eq(3).text();
+            debugger;
+            if (dt == "") {
+                dt = uid + "," + tracking + "," + retoucher + "," + images;
+            } else {
+                dt = dt + "|" + uid + "," + tracking + "," + retoucher + "," + images;
+            }
+        });
+
+
+        $("#btn_data").val(dt);
+    }
+
+
+</script>
+
+{% endblock %}

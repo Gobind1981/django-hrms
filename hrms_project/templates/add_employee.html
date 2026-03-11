@@ -1,0 +1,183 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block meta %}{{ block.super }}
+
+{% endblock %}
+
+{% block title %}
+<title>Add Employee</title>
+{% endblock %}
+
+{% block script %}{{ block.super }}
+
+{% endblock %}
+
+
+{% block css %}{{ block.super }}
+
+{% endblock %}
+
+{% block content %}
+
+
+<div id="content">
+    <section>
+        <ol class="breadcrumb">
+            <li><a href="/home">Home</a></li>
+            <li class="active">Add Employee</li>
+        </ol>
+
+        <div class="section-header">
+            <h3 class="text-standard"><i class="fa fa-fw fa-arrow-circle-right text-gray-light"></i> Add a
+                <small> Employee</small>
+            </h3>
+        </div>
+        <div class="section-body">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="box">
+                        <form id="employeeForm" accept-charset="utf-8" method="post" class="clearfix"
+                            enctype="multipart/form-data">
+                            <div class="box-body">
+                                <div class="well">
+                                    <span class="label label-success"><i class="fa fa-comment"></i></span>
+                                    <span class="label label-success">{{error}}</span>
+                                </div>
+
+                                <div class="form-horizontal">
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <label class="control-label">Employee ID</label>
+                                                </div>
+                                                <div class="col-lg-8 col-md-8 col-sm-6">
+                                                    <input type="text" name="employee_id" id="employee_id"
+                                                        class="form-control" placeholder="Employee ID" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <label for="repeatpassword1" class="control-label">Employee
+                                                        Name</label>
+                                                </div>
+                                                <div class="col-lg-8 col-md-8 col-sm-6">
+                                                    <input type="text" name="emp_name" id="emp_name"
+                                                        class="form-control" placeholder="Employee Name" maxlength="100"
+                                                        required>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <label for="repeatpassword1" class="control-label">Employee
+                                                        Email</label>
+                                                </div>
+                                                <div class="col-lg-8 col-md-8 col-sm-6">
+                                                    <input type="email" name="emp_email" id="emp_email"
+                                                        class="form-control" placeholder="Email" maxlength="100"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <label for="repeatpassword1" class="control-label">Employee
+                                                        Department</label>
+                                                </div>
+                                                <div class="col-lg-8 col-md-8 col-sm-6">
+                                                    <input type="text" name="emp_dept" id="emp_dept"
+                                                        class="form-control" placeholder="Department" maxlength="100"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-footer col-lg-offset-1 col-md-offset-2 col-sm-offset-3">
+                                        <button type="submit" class="btn btn-primary" id="btn_submit">Submit</button>
+                                        <button type="submit" class="btn btn-default" id="btn_reset">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="btn_data" name="btn_data">
+                        </form>
+                    </div><!--end .box -->
+                </div><!--end .col-lg-12 -->
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="box">
+
+                        <div class="box-body table-responsive">
+                            <table class="table" id="table_dt">
+
+                            </table>
+                        </div><!--end .box-body -->
+                    </div><!--end .box -->
+                </div><!--end .col-lg-12 -->
+            </div>
+
+        </div>
+
+    </section>
+</div>
+
+<script src="{% static 'js/modules/boostbox/libs/jquery/jquery-1.11.0.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/jquery/jquery-migrate-1.2.1.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/jquery-ui/jquery-ui-1.10.3.custom.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/BootstrapFixed.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/bootstrap/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/spin.js/spin.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/select2/select2.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/bootstrap-tagsinput/bootstrap-tagsinput.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/multi-select/jquery.multi-select.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/inputmask/jquery.inputmask.bundle.min.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/libs/moment/moment.min.js' %}"></script>
+
+
+<script src="{% static 'js/modules/boostbox/core/demo/DemoFormComponents.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/App.js' %}"></script>
+<script src="{% static 'js/modules/boostbox/core/demo/Demo.js' %}"></script>
+
+<script>
+    document.getElementById("employeeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        fetch("http://127.0.0.1:8000/api/employees/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                employee_id: parseInt(document.getElementById("employee_id").value),
+                emp_name: document.getElementById("emp_name").value,
+                emp_email: document.getElementById("emp_email").value,
+                emp_dept: document.getElementById("emp_dept").value
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+
+                if (data.employee_id) {
+                    alert("Employee Added Successfully");
+                } else {
+                    alert("Error while saving employee");
+                }
+
+                console.log(data);
+            });
+    });
+</script>
+
+{% endblock %}
